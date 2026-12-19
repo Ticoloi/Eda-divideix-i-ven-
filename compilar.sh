@@ -1,1 +1,1 @@
-g++ src/main.cpp  -O2 -o out/programa.out
+g++ src/main.cpp -O2 -O3 -o out/programa.out
