@@ -66,28 +66,28 @@ long long solucioBF(const vector<int>& arribada, int esq, int dreta) {
 
     for (int i = esq; i <= dreta; i++) {
         for (int j = i + 1; j <= dreta; j++) {
-            if (arribada[i] > arribada[j])
+            if (arribada[i] > arribada[j]){
                 avancaments++;
+            }
+                
         }
     }
 
     return avancaments;
 }
 
-// Metode que prepara i llenca l'algorisme de DiV.
-long long solucioDiV(vector<int>& arribada){
-    return solucioDiVRec(arribada, 0, arribada.size());
-}
+
 
 // Metode que implementa DiV recursivament i calcula el nombre
 // d'avancaments a l'interval [esq,dreta).
 long long solucioDiVRec(vector<int>& arribada, int esq, int dreta){
 
-    long long avancaments = 0;
+    
     
     if(dreta - esq <= LLINDAR){ // Llindar : no cal dividir mes
-        avancaments = avancaments + solucioBF(arribada, esq, dreta);    // és pot fer força bruta
+        return solucioBF(arribada, esq, dreta);    // és pot fer força bruta
     }else{ // SINO
+        long long avancaments = 0;
         int mig = (esq + (dreta - esq)) / 2; // agafo la posció del mig
 
         // primera meitat
@@ -99,29 +99,22 @@ long long solucioDiVRec(vector<int>& arribada, int esq, int dreta){
         avancaments = avancaments + solucioDiVRec(
             arribada, mig + 1,  dreta
         );
-
-        vector<int> composicio; // vector composcio
-        composicio.resize(dreta - esq);
-
-        for(int i = 0; i < composicio.size(); i++){
-            composicio[i] = arribada[esq + i]; // estic copiant la arribada a composcio
-        }
-
+        
         // ordeno el vector des de esquerra a mig
-        sort(composicio.begin(), composicio.begin() + mig - esq); 
+        sort(arribada.begin() + dreta, arribada.begin() + mig); 
 
         // ordeno el vector des de mig a dreta
-        sort(composicio.begin() + mig - esq + 1, composicio.end()); 
+        sort(arribada.begin() + mig +  1, arribada.begin() + dreta); 
 
         // vaig recorrent de esquerra a mig
         int index_esquerra = 0;
         while(index_esquerra <= mig){
             bool mes_gran  = true;
-            int index_dreta = mig - esq + 1;
+            int index_dreta = mig + 1;
             // pots dir que és n², peró para quan mes gran,
             // al pitjor dels cassos és n²
-            while(mes_gran and index_dreta < composicio.size()){
-                if(composicio[index_esquerra] < composicio[index_dreta]){
+            while(mes_gran and index_dreta < dreta){
+                if(arribada[index_esquerra] < arribada[index_dreta]){
                     avancaments = avancaments + 1;
                 }else{
                     mes_gran = false;
@@ -149,6 +142,10 @@ long long solucioDiVRec(vector<int>& arribada, int esq, int dreta){
     */
 }
 
+// Metode que prepara i llenca l'algorisme de DiV.
+long long solucioDiV(vector<int>& arribada){
+    return solucioDiVRec(arribada, 0, arribada.size());
+}
 
 int main (int argc, char **argv){
    // recull paràmetres i executa l'opció corresponent
@@ -192,6 +189,15 @@ int main (int argc, char **argv){
         
         cout << dades[i] << endl;
     }
+
+    long long resultatBF = solucioBF(dades, 0, dades.size());
+    cout << "Força bruta : " << resultatBF << endl;
+
+
+    long long resultatDIV = solucioDiV(dades);
+
+    cout << "Divideix i venç : " << resultatDIV << endl;
+    
 
    return(0);
 }
