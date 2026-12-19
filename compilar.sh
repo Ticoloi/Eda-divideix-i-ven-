@@ -1,0 +1,1 @@
+g++ src/*.cpp -I include -O2 -o out/programa.out
