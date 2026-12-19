@@ -12,11 +12,25 @@
 const int COMPLEXITY_MIN = 3;
 const int COMPLEXITY_MAX = 10;
 
+
+
 using namespace std;
 
 // Genera n participants amb posicions d'arribada aleatories
 // i les guarda en el vector, seguint l'ordre de sortida.
-void generarDades(vector<int>& arribada, unsigned int n);
+void generarDades(vector<int>& arribada, unsigned int n){
+    // el que volen és fer un dessaranjament
+    
+    arribada.clear(); // natejo vector
+    arribada.resize(n); // arribada té mida n
+
+    for(int i = 0; i < n; i++){
+        arribada[i] = i;
+    }
+
+    
+
+}
 
 // Comparacio (temps) de l'execucio dels dos algoritmes a mesura que
 // s'incrementa la mida del vector aleatori.
@@ -43,5 +57,29 @@ long long solucioDiVRec(vector<int>& arribada, int esq, int dreta);
 
 int main (int argc, char **argv){
    // recull paràmetres i executa l'opció corresponent
+
+   std::srand(std::time({})); // el temps ara és la llavor
+
+   int n_dades = 0;
+   bool divideix = true;
+   
+    for (int i = 1; i < argc; ++i) { // Processament dels paràmetres de la terminal
+        string arg = argv[i];
+        if (arg == "-s") {
+            if (i + 1 < argc) {
+                // la nova llavor és la donada per el usuari
+                srand(int(arg[i + 1] ));
+            } 
+            else {
+                cerr << "Error 2 (main): Falta el valor de la llabor" << endl;
+                return 1;
+            }
+        }else if(arg == "-dv") {
+            divideix = true;
+        }else if(arg == "-fb"){
+            divideix = false;
+        }
+    }
+
    return(0);
 }
