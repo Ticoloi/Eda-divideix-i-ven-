@@ -14,7 +14,7 @@ using namespace std;
 const int COMPLEXITY_MIN = 3;
 const int COMPLEXITY_MAX = 10;
 
-int LLINDAR = 2;
+int LLINDAR = 50;
 
 string NOM_PROGRAMA;
 
@@ -46,13 +46,7 @@ void generarDades(vector<int>& arribada, unsigned int n){
     
 }
 
-// Comparacio (temps) de l'execucio dels dos algoritmes a mesura que
-// s'incrementa la mida del vector aleatori.
-void estudiComplexitat();
 
-// Comparacio (temps i resultat) de l'execucio dels dos algoritmes
-// amb un vector aleatori de mida n.
-void compararAlgoritmes(int n);
 
 // Mostra missatge (com s'executa el programa) i surt.
 void avortar(char *nomPrograma) {
@@ -63,16 +57,6 @@ void avortar(char *nomPrograma) {
 // a l'interval [esq,dreta) del vector.
 long long solucioBF(const vector<int>& arribada, int esq, int dreta) {
 
-    /*
-    cout << "vector" << endl;
-    for(int i = esq; i <= dreta; i++){
-        
-        cout << arribada[i] << ",";
-    }
-    cout << endl;
-
-    */
-        
     long long avancaments = 0;
 
     for (int i = esq; i <= dreta - 1; i++) {
@@ -83,18 +67,13 @@ long long solucioBF(const vector<int>& arribada, int esq, int dreta) {
                 
         }
     }
-
     return avancaments;
 }
-
 
 
 // Metode que implementa DiV recursivament i calcula el nombre
 // d'avancaments a l'interval [esq,dreta).
 long long solucioDiVRec(vector<int>& arribada, int esq, int dreta, int c){
-
-    
-    
     if(dreta - esq <= LLINDAR){ // Llindar : no cal dividir mes
         
         long long ret =  solucioBF(arribada, esq, dreta);    // és pot fer força bruta
@@ -116,9 +95,6 @@ long long solucioDiVRec(vector<int>& arribada, int esq, int dreta, int c){
         avancaments = avancaments + solucioDiVRec(
             arribada, mig + 1,  dreta, c +1 
         );
-        
-
-        
 
         int avancaments_nous = 0;
         // vaig recorrent de esquerra a mig
@@ -161,6 +137,51 @@ long long solucioDiV(vector<int>& arribada){
     return solucioDiVRec(arribada, 0, arribada.size() - 1, 0);
 }
 
+
+
+
+// Comparacio (temps i resultat) de l'execucio dels dos algoritmes
+// amb un vector aleatori de mida n.
+void compararAlgoritmes(int n){
+
+    vector<int> dades;
+    generarDades(dades, n);  
+
+	auto inici =  chrono::steady_clock::now();
+
+    solucioBF(dades, 0, dades.size() - 1);
+
+    auto fianal_vorac =  chrono::steady_clock::now();
+
+	std::chrono::duration<double> durada_vorac = fianal_vorac - inici;
+
+    inici =  chrono::steady_clock::now();
+
+    solucioDiV(dades);
+
+    auto final_divideix =  chrono::steady_clock::now();
+
+	std::chrono::duration<double> durada_divideix = fianal_vorac - inici;
+
+    cout << n << " , " << durada_vorac.count() << " , " << durada_divideix.count() << endl;
+
+}
+
+// Comparacio (temps) de l'execucio dels dos algoritmes a mesura que
+// s'incrementa la mida del vector aleatori.
+void estudiComplexitat(){
+
+    vector<int> mides = {
+        50, 100, 200, 500, 1000, 10000, 20000, 90000
+    };
+
+    cout << "mida, temps BF, temps DV" << endl;
+    for(int i = 0; i < mides.size(); i++){
+        compararAlgoritmes(mides[i]);
+    }
+
+}
+
 int main (int argc, char **argv){
    // recull paràmetres i executa l'opció corresponent
    std::srand(std::time({})); // el temps ara és la llavor
@@ -194,6 +215,15 @@ int main (int argc, char **argv){
                 cerr << "Error 2 (" << argv[0] << "): Falta la mida de les dades! " << endl;
                 return 1;
             }
+        }else if(arg == "-c"){
+            cout << "mida, temps BF, temps DV" << endl;
+            compararAlgoritmes(n_dades);
+            n_dades;
+            return 1;
+
+        }else if(arg == "-e"){
+            estudiComplexitat();
+            return 0;
         }
 
     }
