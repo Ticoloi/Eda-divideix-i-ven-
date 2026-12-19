@@ -14,7 +14,7 @@ using namespace std;
 const int COMPLEXITY_MIN = 3;
 const int COMPLEXITY_MAX = 10;
 
-int LLINDAR = 50;
+int LLINDAR = 100;
 
 string NOM_PROGRAMA;
 
@@ -93,36 +93,31 @@ long long solucioDiVRec(vector<int>& arribada, int esq, int dreta, int c){
         );
 
         vector<int> aux;
-        aux.resize(dreta - esq + 1);
+        aux.reserve(dreta - esq + 1);
 
         int i_e = esq;
         int i_d = mig + 1;
-        int index = 0;
-        
+
         while(i_e <= mig and i_d <= dreta){
             if(arribada[i_e] < arribada[i_d]){
-                aux[index] = arribada[i_e];
+                aux.push_back(arribada[i_e]);
                 i_e++;
-                index++;
-                
             }else{
-                aux[index] = arribada[i_d];
+                aux.push_back(arribada[i_d]);
                 i_d++;
-                index++;
                 avancaments = avancaments + mig + 1 - i_e;
             }
         }
 
         while(i_e <= mig ){
-                aux[index] = arribada[i_e];
+                aux.push_back(arribada[i_e]);
                 i_e++;
-                index++;
         }
 
         while(i_d <= dreta){
-            aux[index] = arribada[i_d];
+            aux.push_back(arribada[i_d]);
             i_d++;
-            index++;
+
         }
 
         copy(aux.begin(), aux.end(),
