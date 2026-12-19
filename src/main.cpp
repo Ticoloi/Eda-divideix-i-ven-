@@ -85,10 +85,15 @@ long long solucioDiVRec(vector<int>& arribada, int esq, int dreta){
     
     
     if(dreta - esq <= LLINDAR){ // Llindar : no cal dividir mes
-        return solucioBF(arribada, esq, dreta);    // és pot fer força bruta
+        
+        long long ret =  solucioBF(arribada, esq, dreta);    // és pot fer força bruta
+        sort(arribada.begin() + esq, arribada.begin() + dreta); // preparo per la compocició
+        return ret;
     }else{ // SINO
+
+
         long long avancaments = 0;
-        int mig = (esq + (dreta - esq)) / 2; // agafo la posció del mig
+        int mig = (dreta + esq) / 2; // agafo la posció del mig
 
         // primera meitat
         avancaments = avancaments + solucioDiVRec(
@@ -99,30 +104,23 @@ long long solucioDiVRec(vector<int>& arribada, int esq, int dreta){
         avancaments = avancaments + solucioDiVRec(
             arribada, mig + 1,  dreta
         );
-        
-        // ordeno el vector des de esquerra a mig
-        sort(arribada.begin() + dreta, arribada.begin() + mig); 
-
-        // ordeno el vector des de mig a dreta
-        sort(arribada.begin() + mig +  1, arribada.begin() + dreta); 
 
         // vaig recorrent de esquerra a mig
-        int index_esquerra = 0;
-        while(index_esquerra <= mig){
-            bool mes_gran  = true;
-            int index_dreta = mig + 1;
-            // pots dir que és n², peró para quan mes gran,
-            // al pitjor dels cassos és n²
-            while(mes_gran and index_dreta < dreta){
-                if(arribada[index_esquerra] < arribada[index_dreta]){
-                    avancaments = avancaments + 1;
-                }else{
-                    mes_gran = false;
+        int i_esq = 0;
+        
+        while (i_esq <= mig) {
+            int i_dreta = mig + 1;
+            while(i_dreta <= dreta){
+                if (arribada[i_esq] > arribada[i_dreta]) {
+                    avancaments = avancaments + 1; 
                 }
+                i_dreta++;
             }
+            i_esq++;
 
-            index_esquerra = index_esquerra + 1;
         }
+        sort(arribada.begin() + esq, arribada.begin() + dreta);
+
         return avancaments;
     }
 
