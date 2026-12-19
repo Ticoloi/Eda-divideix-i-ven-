@@ -74,11 +74,6 @@ long long solucioBF(const vector<int>& arribada, int esq, int dreta) {
     return avancaments;
 }
 
-
-// Metode que calcula amb força bruta el nombre d'avancaments
-// a l'interval [esq,dreta) del vector.
-long long solucioBF(const vector<int>& arribada, int esq, int dreta);
-
 // Metode que prepara i llenca l'algorisme de DiV.
 long long solucioDiV(vector<int>& arribada){
     return solucioDiVRec(arribada, 0, arribada.size());
@@ -106,7 +101,6 @@ long long solucioDiVRec(vector<int>& arribada, int esq, int dreta){
         );
 
         vector<int> composicio; // vector composcio
-
         composicio.resize(dreta - esq);
 
         for(int i = 0; i < composicio.size(); i++){
@@ -119,15 +113,13 @@ long long solucioDiVRec(vector<int>& arribada, int esq, int dreta){
         // ordeno el vector des de mig a dreta
         sort(composicio.begin() + mig - esq + 1, composicio.end()); 
 
-        // [0, mig];
-
+        // vaig recorrent de esquerra a mig
         int index_esquerra = 0;
         while(index_esquerra <= mig){
-            
-
             bool mes_gran  = true;
             int index_dreta = mig - esq + 1;
-
+            // pots dir que és n², peró para quan mes gran,
+            // al pitjor dels cassos és n²
             while(mes_gran and index_dreta < composicio.size()){
                 if(composicio[index_esquerra] < composicio[index_dreta]){
                     avancaments = avancaments + 1;
