@@ -14,7 +14,7 @@ using namespace std;
 const int COMPLEXITY_MIN = 3;
 const int COMPLEXITY_MAX = 10;
 
-int LLINDAR = 50;
+int LLINDAR = 2;
 
 string NOM_PROGRAMA;
 
@@ -62,9 +62,20 @@ void avortar(char *nomPrograma) {
 // Metode que calcula amb força bruta el nombre d'avancaments
 // a l'interval [esq,dreta) del vector.
 long long solucioBF(const vector<int>& arribada, int esq, int dreta) {
+
+    /*
+    cout << "vector" << endl;
+    for(int i = esq; i <= dreta; i++){
+        
+        cout << arribada[i] << ",";
+    }
+    cout << endl;
+
+    */
+        
     long long avancaments = 0;
 
-    for (int i = esq; i <= dreta; i++) {
+    for (int i = esq; i <= dreta - 1; i++) {
         for (int j = i + 1; j <= dreta; j++) {
             if (arribada[i] > arribada[j]){
                 avancaments++;
@@ -80,69 +91,74 @@ long long solucioBF(const vector<int>& arribada, int esq, int dreta) {
 
 // Metode que implementa DiV recursivament i calcula el nombre
 // d'avancaments a l'interval [esq,dreta).
-long long solucioDiVRec(vector<int>& arribada, int esq, int dreta){
+long long solucioDiVRec(vector<int>& arribada, int esq, int dreta, int c){
 
     
     
     if(dreta - esq <= LLINDAR){ // Llindar : no cal dividir mes
         
         long long ret =  solucioBF(arribada, esq, dreta);    // és pot fer força bruta
-        sort(arribada.begin() + esq, arribada.begin() + dreta); // preparo per la compocició
+        sort(arribada.begin() + esq, arribada.begin() + dreta + 1); // preparo per la compocició
         return ret;
     }else{ // SINO
 
 
         long long avancaments = 0;
         int mig = (dreta + esq) / 2; // agafo la posció del mig
+        // 0 - 4
 
         // primera meitat
         avancaments = avancaments + solucioDiVRec(
-            arribada, esq, mig
+            arribada, esq, mig, c +1 
         );
 
         // segona meitat meitat
         avancaments = avancaments + solucioDiVRec(
-            arribada, mig + 1,  dreta
+            arribada, mig + 1,  dreta, c +1 
         );
-
-        // vaig recorrent de esquerra a mig
-        int i_esq = 0;
         
+
+        
+
+        int avancaments_nous = 0;
+        // vaig recorrent de esquerra a mig
+        int i_esq = esq;
         while (i_esq <= mig) {
             int i_dreta = mig + 1;
-            while(i_dreta <= dreta){
+            bool parar = false;
+            while(i_dreta <= dreta and not(parar)){
                 if (arribada[i_esq] > arribada[i_dreta]) {
-                    avancaments = avancaments + 1; 
+                    avancaments_nous = avancaments_nous + 1; 
+
+                }else{
+                    parar = true;
                 }
                 i_dreta++;
             }
             i_esq++;
-
         }
-        sort(arribada.begin() + esq, arribada.begin() + dreta);
+        /*
+        cout << "vector iteracio " << c << endl;
+        for(int i = esq; i <= dreta; i++){
+            
+            cout << arribada[i] << ",";
+        }
+        
+        cout << endl << avancaments_nous << endl;
+        cout << endl;
+        */
+
+        avancaments =  avancaments + avancaments_nous;
+        sort(arribada.begin() + esq, arribada.begin() + dreta + 1);
 
         return avancaments;
     }
 
-    /*
-    ESQUEMA DiV ( Entrada )
-    SI Entrada es simple LLAVORS // Llindar : no cal dividir mes
-    Solucio := SolucioDirecta ( Entrada )
-    SINO
-    Parts := Dividir ( Entrada , S , Criteri )
-    PER_TOT Parts FER
-    SolucioParcial_i := DiV ( Parts_i ) // Crida recursiva
-    PER_TOTFI
-    Solucio := Compondre ( SolucioParcial {1 ,.. , S })
-    SI_FI
-    TORNAR Solucio
-    ESQUEMA_FI
-    */
 }
 
 // Metode que prepara i llenca l'algorisme de DiV.
 long long solucioDiV(vector<int>& arribada){
-    return solucioDiVRec(arribada, 0, arribada.size());
+    return solucioDiVRec(arribada, 0, arribada.size() - 1, 0);
 }
 
 int main (int argc, char **argv){
@@ -183,19 +199,14 @@ int main (int argc, char **argv){
     }
     vector<int> dades;
     generarDades(dades, n_dades);   
-    for(int i = 0; i < n_dades; i++){
-        
-        cout << dades[i] << endl;
-    }
 
-    long long resultatBF = solucioBF(dades, 0, dades.size());
+    long long resultatBF = solucioBF(dades, 0, dades.size() - 1);
     cout << "Força bruta : " << resultatBF << endl;
 
 
     long long resultatDIV = solucioDiV(dades);
 
     cout << "Divideix i venç : " << resultatDIV << endl;
-    
 
    return(0);
 }
