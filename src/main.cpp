@@ -25,11 +25,19 @@ void generarDades(vector<int>& arribada, unsigned int n){
     arribada.resize(n); // arribada té mida n
 
     for(int i = 0; i < n; i++){
-        arribada[i] = i;
+        arribada[i] = -1;
     }
 
-    
+    for(int i = 0; i < n; i++){
+        int pos_random = std::rand() % n; // nombre ranom entre 0 i n
 
+        while(arribada[pos_random] != -1){
+            pos_random = pos_random + 1;
+        }
+        arribada[pos_random] = i;
+    
+    }
+    
 }
 
 // Comparacio (temps) de l'execucio dels dos algoritmes a mesura que
