@@ -9,12 +9,12 @@
 #include <vector>
 #include <algorithm>
 
+using namespace std;
+
 const int COMPLEXITY_MIN = 3;
 const int COMPLEXITY_MAX = 10;
+string NOM_PROGRAMA;
 
-
-
-using namespace std;
 
 // Genera n participants amb posicions d'arribada aleatories
 // i les guarda en el vector, seguint l'ordre de sortida.
@@ -33,6 +33,9 @@ void generarDades(vector<int>& arribada, unsigned int n){
 
         while(arribada[pos_random] != -1){
             pos_random = pos_random + 1;
+            if(pos_random >= n){
+                pos_random = 0;
+            }
         }
         arribada[pos_random] = i;
     
@@ -68,15 +71,17 @@ int main (int argc, char **argv){
 
    std::srand(std::time({})); // el temps ara és la llavor
 
-   int n_dades = 0;
+   int n_dades = 50;
    bool divideix = true;
+
+   NOM_PROGRAMA = argv[0];
    
     for (int i = 1; i < argc; ++i) { // Processament dels paràmetres de la terminal
         string arg = argv[i];
         if (arg == "-s") {
             if (i + 1 < argc) {
                 // la nova llavor és la donada per el usuari
-                srand(int(arg[i + 1] ));
+                srand(stoi(argv[i + 1]));
             } 
             else {
                 cerr << "Error 2 (main): Falta el valor de la llabor" << endl;
@@ -86,7 +91,23 @@ int main (int argc, char **argv){
             divideix = true;
         }else if(arg == "-fb"){
             divideix = false;
+        }else if(arg == "-m"){
+            if (i + 1 < argc) {
+                // la nova llavor és la donada per el usuari
+                n_dades = (int(stoi(argv[i + 1])));
+            } 
+            else {
+                cerr << "Error 2 (main): Falta la mida de les dades! " << endl;
+                return 1;
+            }
         }
+
+    }
+    vector<int> dades;
+    generarDades(dades, n_dades);   
+    for(int i = 0; i < n_dades; i++){
+        
+        cout << dades[i] << endl;
     }
 
    return(0);

@@ -1,2 +1,2 @@
 cd out
-,/programa.out
+./programa.out -m 9 -s 2
