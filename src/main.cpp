@@ -14,6 +14,8 @@ using namespace std;
 const int COMPLEXITY_MIN = 3;
 const int COMPLEXITY_MAX = 10;
 
+int LLINDAR = 50;
+
 string NOM_PROGRAMA;
 
 
@@ -53,23 +55,111 @@ void estudiComplexitat();
 void compararAlgoritmes(int n);
 
 // Mostra missatge (com s'executa el programa) i surt.
-void avortar(char *nomPrograma);
+void avortar(char *nomPrograma) {
+    cout << "Us : ./ " << nomPrograma << " [-c | -r <int >]" << endl;
+}
+
+// Metode que calcula amb força bruta el nombre d'avancaments
+// a l'interval [esq,dreta) del vector.
+long long solucioBF(const vector<int>& arribada, int esq, int dreta) {
+    long long avancaments = 0;
+
+    for (int i = esq; i <= dreta; i++) {
+        for (int j = i + 1; j <= dreta; j++) {
+            if (arribada[i] > arribada[j])
+                avancaments++;
+        }
+    }
+
+    return avancaments;
+}
+
 
 // Metode que calcula amb força bruta el nombre d'avancaments
 // a l'interval [esq,dreta) del vector.
 long long solucioBF(const vector<int>& arribada, int esq, int dreta);
 
 // Metode que prepara i llenca l'algorisme de DiV.
-long long solucioDiV(vector<int>& arribada);
+long long solucioDiV(vector<int>& arribada){
+    return solucioDiVRec(arribada, 0, arribada.size());
+}
 
 // Metode que implementa DiV recursivament i calcula el nombre
 // d'avancaments a l'interval [esq,dreta).
-long long solucioDiVRec(vector<int>& arribada, int esq, int dreta);
+long long solucioDiVRec(vector<int>& arribada, int esq, int dreta){
+
+    long long avancaments = 0;
+    
+    if(dreta - esq <= LLINDAR){ // Llindar : no cal dividir mes
+        avancaments = avancaments + solucioBF(arribada, esq, dreta);    // és pot fer força bruta
+    }else{ // SINO
+        int mig = (esq + (dreta - esq)) / 2; // agafo la posció del mig
+
+        // primera meitat
+        avancaments = avancaments + solucioDiVRec(
+            arribada, esq, mig
+        );
+
+        // segona meitat meitat
+        avancaments = avancaments + solucioDiVRec(
+            arribada, mig + 1,  dreta
+        );
+
+        vector<int> composicio; // vector composcio
+
+        composicio.resize(dreta - esq);
+
+        for(int i = 0; i < composicio.size(); i++){
+            composicio[i] = arribada[esq + i]; // estic copiant la arribada a composcio
+        }
+
+        // ordeno el vector des de esquerra a mig
+        sort(composicio.begin(), composicio.begin() + mig - esq); 
+
+        // ordeno el vector des de mig a dreta
+        sort(composicio.begin() + mig - esq + 1, composicio.end()); 
+
+        // [0, mig];
+
+        int index_esquerra = 0;
+        while(index_esquerra <= mig){
+            
+
+            bool mes_gran  = true;
+            int index_dreta = mig - esq + 1;
+
+            while(mes_gran and index_dreta < composicio.size()){
+                if(composicio[index_esquerra] < composicio[index_dreta]){
+                    avancaments = avancaments + 1;
+                }else{
+                    mes_gran = false;
+                }
+            }
+
+            index_esquerra = index_esquerra + 1;
+        }
+        return avancaments;
+    }
+
+    /*
+    ESQUEMA DiV ( Entrada )
+    SI Entrada es simple LLAVORS // Llindar : no cal dividir mes
+    Solucio := SolucioDirecta ( Entrada )
+    SINO
+    Parts := Dividir ( Entrada , S , Criteri )
+    PER_TOT Parts FER
+    SolucioParcial_i := DiV ( Parts_i ) // Crida recursiva
+    PER_TOTFI
+    Solucio := Compondre ( SolucioParcial {1 ,.. , S })
+    SI_FI
+    TORNAR Solucio
+    ESQUEMA_FI
+    */
+}
 
 
 int main (int argc, char **argv){
    // recull paràmetres i executa l'opció corresponent
-
    std::srand(std::time({})); // el temps ara és la llavor
 
    int n_dades = 50;
@@ -77,7 +167,6 @@ int main (int argc, char **argv){
 
    NOM_PROGRAMA = argv[0];
 
-   
     for (int i = 1; i < argc; ++i) { // Processament dels paràmetres de la terminal
         string arg = argv[i];
         if (arg == "-s") {
