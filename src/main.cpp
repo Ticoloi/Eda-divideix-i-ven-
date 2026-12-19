@@ -13,6 +13,7 @@ using namespace std;
 
 const int COMPLEXITY_MIN = 3;
 const int COMPLEXITY_MAX = 10;
+
 string NOM_PROGRAMA;
 
 
@@ -75,6 +76,7 @@ int main (int argc, char **argv){
    bool divideix = true;
 
    NOM_PROGRAMA = argv[0];
+
    
     for (int i = 1; i < argc; ++i) { // Processament dels paràmetres de la terminal
         string arg = argv[i];
@@ -84,7 +86,7 @@ int main (int argc, char **argv){
                 srand(stoi(argv[i + 1]));
             } 
             else {
-                cerr << "Error 2 (main): Falta el valor de la llabor" << endl;
+                cerr << "Error 2 (" << argv[0] << "): Falta el valor de la llabor" << endl;
                 return 1;
             }
         }else if(arg == "-dv") {
@@ -97,7 +99,7 @@ int main (int argc, char **argv){
                 n_dades = (int(stoi(argv[i + 1])));
             } 
             else {
-                cerr << "Error 2 (main): Falta la mida de les dades! " << endl;
+                cerr << "Error 2 (" << argv[0] << "): Falta la mida de les dades! " << endl;
                 return 1;
             }
         }
