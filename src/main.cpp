@@ -75,16 +75,12 @@ long long solucioBF(const vector<int>& arribada, int esq, int dreta) {
 // d'avancaments a l'interval [esq,dreta).
 long long solucioDiVRec(vector<int>& arribada, int esq, int dreta, int c){
     if(dreta - esq <= LLINDAR){ // Llindar : no cal dividir mes
-        
         long long ret =  solucioBF(arribada, esq, dreta);    // és pot fer força bruta
         sort(arribada.begin() + esq, arribada.begin() + dreta + 1); // preparo per la compocició
         return ret;
     }else{ // SINO
-
-
         long long avancaments = 0;
         int mig = (dreta + esq) / 2; // agafo la posció del mig
-        // 0 - 4
 
         // primera meitat
         avancaments = avancaments + solucioDiVRec(
@@ -132,8 +128,6 @@ long long solucioDiVRec(vector<int>& arribada, int esq, int dreta, int c){
         copy(aux.begin(), aux.end(),
         arribada.begin() + esq);
 
-        // sort(arribada.begin() + esq, arribada.begin() + dreta + 1);
-
         return avancaments;
     }
 
@@ -170,7 +164,7 @@ void compararAlgoritmes(int n){
 
 	std::chrono::duration<double> durada_divideix = final_divideix - inici;
 
-    cout << std::setw(10) << n << std::setw(10) << durada_vorac.count() << std::setw(10) << durada_divideix.count() << endl;
+    cout << std::setw(20) << n << std::setw(20) << durada_vorac.count() << std::setw(20) << durada_divideix.count() << endl;
 
 }
 
@@ -182,7 +176,7 @@ void estudiComplexitat(){
         50, 100, 200, 500, 1000, 10000, 20000, 90000
     };
 
-    cout << std::setw(10) << "mida" << std::setw(10) <<  "temps BF" << std::setw(10) << "tempsDV" << endl;
+    cout << std::setw(20) << "mida" << std::setw(20) <<  "temps BF" << std::setw(20) << "tempsDV" << endl;
     for(int i = 0; i < mides.size(); i++){
         compararAlgoritmes(mides[i]);
     }
@@ -223,7 +217,7 @@ int main (int argc, char **argv){
                 return 1;
             }
         }else if(arg == "-c"){
-            cout << std::setw(10) << "mida" << std::setw(10) <<  "temps BF" << std::setw(10) << "tempsDV" << endl;
+            cout << std::setw(20) << "mida" << std::setw(20) <<  "temps BF" << std::setw(20) << "tempsDV" << endl;
             compararAlgoritmes(n_dades);
             n_dades;
             return 1;
