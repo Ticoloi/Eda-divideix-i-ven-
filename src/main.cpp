@@ -96,36 +96,43 @@ long long solucioDiVRec(vector<int>& arribada, int esq, int dreta, int c){
             arribada, mig + 1,  dreta, c +1 
         );
 
-        int avancaments_nous = 0;
-        // vaig recorrent de esquerra a mig
-        int i_esq = esq;
-        while (i_esq <= mig) {
-            int i_dreta = mig + 1;
-            bool parar = false;
-            while(i_dreta <= dreta and not(parar)){
-                if (arribada[i_esq] > arribada[i_dreta]) {
-                    avancaments_nous = avancaments_nous + 1; 
+        vector<int> aux;
+        aux.resize(dreta - esq + 1);
 
-                }else{
-                    parar = true;
-                }
-                i_dreta++;
-            }
-            i_esq++;
-        }
-        /*
-        cout << "vector iteracio " << c << endl;
-        for(int i = esq; i <= dreta; i++){
-            
-            cout << arribada[i] << ",";
-        }
+        int i_e = esq;
+        int i_d = mig + 1;
+        int index = 0;
         
-        cout << endl << avancaments_nous << endl;
-        cout << endl;
-        */
+        while(i_e <= mig and i_d <= dreta){
+            if(arribada[i_e] < arribada[i_d]){
+                aux[index] = arribada[i_e];
+                i_e++;
+                index++;
+                
+            }else{
+                aux[index] = arribada[i_d];
+                i_d++;
+                index++;
+                avancaments = avancaments + mig + 1 - i_e;
+            }
+        }
 
-        avancaments =  avancaments + avancaments_nous;
-        sort(arribada.begin() + esq, arribada.begin() + dreta + 1);
+        while(i_e <= mig ){
+                aux[index] = arribada[i_e];
+                i_e++;
+                index++;
+        }
+
+        while(i_d <= dreta){
+            aux[index] = arribada[i_d];
+            i_d++;
+            index++;
+        }
+
+        copy(aux.begin(), aux.end(),
+        arribada.begin() + esq);
+
+        // sort(arribada.begin() + esq, arribada.begin() + dreta + 1);
 
         return avancaments;
     }
@@ -161,9 +168,9 @@ void compararAlgoritmes(int n){
 
     auto final_divideix =  chrono::steady_clock::now();
 
-	std::chrono::duration<double> durada_divideix = fianal_vorac - inici;
+	std::chrono::duration<double> durada_divideix = final_divideix - inici;
 
-    cout << n << " , " << durada_vorac.count() << " , " << durada_divideix.count() << endl;
+    cout << std::setw(10) << n << std::setw(10) << durada_vorac.count() << std::setw(10) << durada_divideix.count() << endl;
 
 }
 
@@ -175,7 +182,7 @@ void estudiComplexitat(){
         50, 100, 200, 500, 1000, 10000, 20000, 90000
     };
 
-    cout << "mida, temps BF, temps DV" << endl;
+    cout << std::setw(10) << "mida" << std::setw(10) <<  "temps BF" << std::setw(10) << "tempsDV" << endl;
     for(int i = 0; i < mides.size(); i++){
         compararAlgoritmes(mides[i]);
     }
@@ -216,7 +223,7 @@ int main (int argc, char **argv){
                 return 1;
             }
         }else if(arg == "-c"){
-            cout << "mida, temps BF, temps DV" << endl;
+            cout << std::setw(10) << "mida" << std::setw(10) <<  "temps BF" << std::setw(10) << "tempsDV" << endl;
             compararAlgoritmes(n_dades);
             n_dades;
             return 1;
